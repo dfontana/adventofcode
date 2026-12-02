@@ -76,22 +76,3 @@ impl Day for Solve {
         Ok(Box::new(Solve::dist(&Solve::rearrange(&self.tape))))
     }
 }
-
-#[cfg(test)]
-mod test {
-    use super::*;
-
-    #[test]
-    fn example() {
-        let input = "".to_string();
-        let solve = Solve::try_from(input).unwrap();
-        assert_eq!(
-            format!("{}", solve.p1().unwrap()).parse::<i64>().unwrap(),
-            1
-        );
-        assert_eq!(
-            format!("{}", solve.p2().unwrap()).parse::<i64>().unwrap(),
-            1
-        );
-    }
-}

@@ -9,8 +9,9 @@ itertools = "0.13.0"
 rust-util = {path = "../rust-util"}
 rust-util-macro = {path = "../rust-util-macro"}
 serde_json = "1.0"
-test-case = "3.3.1"
 tracing = "0.1.36"
 tracing-subscriber = "0.3.15"
+[dev-dependencies]
+test-case = "3.3.1"
 tracing-test = "0.2.4"
 

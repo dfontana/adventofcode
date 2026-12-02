@@ -99,6 +99,10 @@ impl<T> Grid<T> {
     }
   }
 
+  pub fn width(&self) -> usize {
+    self.x_max
+  }
+
   pub fn height(&self) -> usize {
     self.y_max
   }
