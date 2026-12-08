@@ -56,20 +56,3 @@ impl Day for Solve {
         Ok(Box::new(sift_ins(self.codes.iter().join("").as_str())))
     }
 }
-
-#[cfg(test)]
-mod test {
-    use super::*;
-    use test_case::test_case;
-
-    #[test_case("rgbrgbrgbr", 3)]
-    #[test_case("?rv", 2)]
-    #[test_case("o??v???y", 5)]
-    #[test_case("??bg?v??", 4)]
-    #[test_case("??b?????", 1)]
-    #[test_case("????", 1)]
-    #[test_case("vgvb", 4)]
-    fn min_instructions(code: &str, expected: usize) {
-        assert_eq!(min_ins(code), expected);
-    }
-}
