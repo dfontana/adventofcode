@@ -1,6 +1,6 @@
 use itertools::Itertools;
 use rust_util::Day;
-use std::{collections::VecDeque, error::Error, fmt::Display};
+use std::{error::Error, fmt::Display};
 
 pub struct Solve {
     codes: Vec<String>,
