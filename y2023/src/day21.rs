@@ -77,7 +77,7 @@ impl Day for Solve {
       seen.insert((loc, steps));
       [Dir::N, Dir::E, Dir::S, Dir::W]
         .iter()
-        .filter_map(|d| self.grid.at_step(loc.0, loc.1, 1, *d))
+        .filter_map(|d| self.grid.at_step(loc.0, loc.1, 1, d))
         .filter(|(_, t)| **t != Tile::Rock)
         .for_each(|(loc, _)| {
           if steps + 1 == max_steps {

@@ -55,7 +55,7 @@ impl Solve {
 }
 
 impl Graph {
-  fn path<'a>(&'a self, a: &'a str, b: &str) -> Vec<&str> {
+  fn path<'a>(&'a self, a: &'a str, b: &str) -> Vec<&'a str> {
     let mut frontier = VecDeque::from_iter(vec![(a, HashSet::from_iter(vec![a]))]);
     while let Some((n, path)) = frontier.pop_front() {
       if n == b {
@@ -99,9 +99,9 @@ impl Graph {
   }
 
   fn disconnect(&mut self, (a, b): &(&str, &str)) {
-    let mut avs = self.0.get_mut(*a).unwrap();
+    let avs = self.0.get_mut(*a).unwrap();
     avs.retain(|v| v != b);
-    let mut bvs = self.0.get_mut(*b).unwrap();
+    let bvs = self.0.get_mut(*b).unwrap();
     bvs.retain(|v| v != a);
   }
 

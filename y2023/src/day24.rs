@@ -44,13 +44,6 @@ impl TryFrom<String> for Solve {
 }
 
 impl Vector {
-  fn to_segment(&self) -> ((isize, isize), (isize, isize)) {
-    (
-      (self.0 .0, self.0 .1),
-      (self.0 .0 + self.1 .0, self.0 .1 + self.1 .1),
-    )
-  }
-
   fn contains(&self, other: &Vector) -> bool {
     self.contains_pt(&(other.0 .0, other.0 .1))
   }

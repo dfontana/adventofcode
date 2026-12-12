@@ -1,20 +1,18 @@
 [package]
 name = "y2023"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-crossterm = "0.25.0"
 dotenv = "0.15.0"
-itertools = "0.10.1"
+itertools = "0.13.0"
 rand = "0.8.5"
-regex = "1.5.4"
 rust-util = {path = "../rust-util"}
 rust-util-macro = {path = "../rust-util-macro"}
-serde_json = "1.0"
-test-case = "3.3.1"
 tracing = "0.1.36"
 tracing-subscriber = "0.3.15"
-tracing-test = "0.2.4"
+
+[dev-dependencies]
+test-case = "3.3.1"

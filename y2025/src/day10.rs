@@ -1,10 +1,5 @@
-use itertools::Itertools;
-use rust_util::Day;
-use std::{
-    collections::{HashSet, VecDeque},
-    error::Error,
-    fmt::Display,
-};
+use rust_util::{Day, search::dijkstra_from};
+use std::{error::Error, fmt::Display};
 
 // Don't forget these are "backwards" (right to left)
 type Indicators = u16; // Bit array; [.##.] == 0110
@@ -88,34 +83,13 @@ impl Day for Solve {
     }
 }
 
-fn solve_indicator(ind: Indicators, buttons: &Vec<Button>) -> usize {
-    let mut frontier = VecDeque::from_iter([(ind, 0)]);
-    let mut seen = HashSet::new();
-    while let Some((s, bs)) = frontier.pop_front() {
-        let mut this_loop = Vec::new();
-        for b in buttons {
-            let ns = b ^ s;
-            if seen.contains(&ns) {
-                continue;
-            }
-            this_loop.push(ns);
-            if ns == 0 {
-                // Since we BFS it's assumed the first solution we find is the shortest
-                return bs + 1;
-            }
-            // Pressing didn't get us there so let's push to the search
-            frontier.push_back((ns, bs + 1));
-        }
-        seen.extend(this_loop);
-    }
-    unreachable!("Could not solve row")
-}
-
-fn to_str(r: u128, num: usize) -> String {
-    let s = (0..num)
-        .map(|s| format!("{}", 0b111111111 & (r >> (s * 9))))
-        .join(",");
-    format!("{{{s}}}")
+fn solve_indicator(ind: Indicators, buttons: &[Button]) -> usize {
+    dijkstra_from(
+        ind,
+        |state| state == 0,
+        |state| buttons.iter().map(move |button| (state ^ button, 1)),
+    )
+    .expect("Could not solve row")
 }
 
 fn press_jolt(bs: &Button, jolt: Joltage) -> Option<Joltage> {
@@ -139,29 +113,19 @@ fn press_jolt(bs: &Button, jolt: Joltage) -> Option<Joltage> {
     Some(acc)
 }
 
-// TODO: This is way too inefficient when joltage values are high. It's branching
-//       button number of times and onyl decrementing 1 at a time. You'll need a different
-//       approach, possibly one based on factoring the joltage values && the buttons?
-fn solve_joltage(jolt: Joltage, buttons: &Vec<Button>) -> usize {
-    // Buttons add 1 now && need to find the combo that adds to exact joltage sums
-    // so going over immeditely DQ's that solution. That also means no cycles possible
-    let mut frontier = VecDeque::from_iter([(jolt, 0)]);
-    println!("----NEW SOLVE----");
-    while let Some((s, bs)) = frontier.pop_front() {
-        println!(
-            "Pressed: {bs} times to get {}, backlog: {}",
-            to_str(s, buttons.len()),
-            frontier.len()
-        );
-        for b in buttons {
-            match press_jolt(b, s) {
-                None => continue,
-                Some(ns) if ns == 0 => return bs + 1,
-                Some(ns) => frontier.push_back((ns, bs + 1)),
-            }
-        }
-    }
-    unreachable!("Could not solve row")
+// Deduplication avoids exploring different orders of the same presses, but the
+// number of distinct states can still be large for high joltage targets.
+fn solve_joltage(jolt: Joltage, buttons: &[Button]) -> usize {
+    dijkstra_from(
+        jolt,
+        |state| state == 0,
+        |state| {
+            buttons
+                .iter()
+                .filter_map(move |button| press_jolt(button, state).map(|next| (next, 1)))
+        },
+    )
+    .expect("Could not solve row")
 }
 
 #[cfg(test)]
@@ -173,7 +137,7 @@ mod test {
         let jolt = parse_joltage("{3,5,4,7}");
         let button = parse_button(&["(0,1,2,3)"])[0];
         let res = press_jolt(&button, jolt).unwrap();
-        assert_eq!(to_str(res, 4), "{2,4,3,6}");
+        assert_eq!(res, parse_joltage("{2,4,3,6}"));
     }
 
     #[test]

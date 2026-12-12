@@ -108,7 +108,7 @@ impl Solve {
       grid.put(edge.0 .0, edge.0 .1, TileState::Energized(t.clone()));
       t.refract(edge.1)
         .iter()
-        .filter_map(|d| grid.step(edge.0 .0, edge.0 .1, 1, *d).map(|loc| (loc, *d)))
+        .filter_map(|d| grid.step(edge.0 .0, edge.0 .1, 1, d).map(|loc| (loc, *d)))
         .for_each(|edge| {
           edges.push(edge.clone());
         });

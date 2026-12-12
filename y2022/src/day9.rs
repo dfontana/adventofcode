@@ -113,7 +113,7 @@ let mut t_positions: HashSet<Pnt> = HashSet::new();
 
         for (i1,i2) in (0..knots.len()).tuple_windows() {
           let lead_knot = knots[i1];
-          let mut tail_knot = &mut knots[i2];
+          let tail_knot = &mut knots[i2];
  
           let x_diff = lead_knot.0 - tail_knot.0;
           let y_diff = lead_knot.1 - tail_knot.1;
